@@ -1,0 +1,203 @@
+import Chat from "./components/Chat";
+import Typer from "./components/Typer";
+import { profile } from "@/lib/profile";
+
+export default function Home() {
+  return (
+    <main>
+      <div className="bg" aria-hidden>
+        <div className="orb orb--a" />
+        <div className="orb orb--b" />
+        <div className="orb orb--c" />
+        <div className="grid" />
+      </div>
+
+      <nav className="nav">
+        <a href="#top" className="logo mono">
+          djalil<span className="accent">.ai</span>
+        </a>
+        <div className="nav__links">
+          <a href="#work">Work</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#ask" className="nav__cta">
+            Ask my AI
+          </a>
+        </div>
+      </nav>
+
+      <section className="hero" id="top">
+        <div className="hero__left">
+          <p className="eyebrow mono">
+            <span className="pulse" /> {profile.location} · open to talk
+          </p>
+          <h1>
+            {profile.name}
+            <span className="hero__role">
+              <Typer
+                words={[
+                  "builds AI agents.",
+                  "ships enterprise AI.",
+                  "leads technical delivery.",
+                  "founded 3 companies.",
+                ]}
+              />
+            </span>
+          </h1>
+          <p className="lead">{profile.tagline}</p>
+          <div className="hero__actions">
+            <a className="btn btn--primary" href="#ask">
+              Talk to my AI
+            </a>
+            <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a className="btn" href={profile.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+          </div>
+          <div className="stats">
+            {profile.stats.map((s) => (
+              <div key={s.label} className="stat">
+                <strong>{s.value}</strong>
+                <span>{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="hero__right" id="ask">
+          <Chat />
+        </div>
+      </section>
+
+      <section className="section about">
+        <h2 className="section__title">
+          <span className="mono accent">01</span> About
+        </h2>
+        <div className="about__grid">
+          {profile.about.map((p, i) => (
+            <p key={i} className="card card--glass">
+              {p}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" id="work">
+        <h2 className="section__title">
+          <span className="mono accent">02</span> Experience
+        </h2>
+        <ol className="timeline">
+          {profile.experience.map((e) => (
+            <li key={e.role + e.org} className="timeline__item">
+              <div className="timeline__dot" />
+              <div className="card card--glass">
+                <div className="timeline__head">
+                  <h3>
+                    {e.role} <span className="accent">@ {e.org}</span>
+                  </h3>
+                  <span className="mono muted">
+                    {e.period} · {e.place}
+                  </span>
+                </div>
+                <ul>
+                  {e.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="section" id="projects">
+        <h2 className="section__title">
+          <span className="mono accent">03</span> Built with AI
+        </h2>
+        <div className="projects">
+          {profile.projects.map((p) => {
+            const inner = (
+              <>
+                <span className="tag mono">{p.kind}</span>
+                <h3>{p.name}</h3>
+                <p>{p.desc}</p>
+                <div className="stack">
+                  {p.stack.map((s) => (
+                    <span key={s} className="mono">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+                {p.link && <span className="project__link mono">view on GitHub ↗</span>}
+              </>
+            );
+            return p.link ? (
+              <a key={p.name} className="card project" href={p.link} target="_blank" rel="noreferrer">
+                {inner}
+              </a>
+            ) : (
+              <div key={p.name} className="card project">
+                {inner}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="section" id="skills">
+        <h2 className="section__title">
+          <span className="mono accent">04</span> Skills &amp; certifications
+        </h2>
+        <div className="skills">
+          {profile.skills.map((g) => (
+            <div key={g.group} className="card card--glass">
+              <h3 className="mono">{g.group}</h3>
+              <div className="pills">
+                {g.items.map((i) => (
+                  <span key={i} className="pill">
+                    {i}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="certs">
+          {profile.certifications.map((c) => (
+            <span key={c} className="cert">
+              ✓ {c}
+            </span>
+          ))}
+        </div>
+        <div className="edu card card--glass">
+          {profile.education.map((e) => (
+            <p key={e}>{e}</p>
+          ))}
+          <p className="muted">Languages: {profile.languages}</p>
+        </div>
+      </section>
+
+      <section className="section contact">
+        <h2>Let&apos;s build something that ships.</h2>
+        <p className="lead">The fastest way to reach me is email or LinkedIn.</p>
+        <div className="hero__actions center">
+          <a className="btn btn--primary" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
+          <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          <a className="btn" href={profile.github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        </div>
+        <p className="mono muted footer">© {new Date().getFullYear()} Abdeldjalil Sichaib · built with Next.js and AI</p>
+      </section>
+
+      <a href="#ask" className="fab" aria-label="Ask my AI">
+        <span className="pulse" /> Ask my AI
+      </a>
+    </main>
+  );
+}
