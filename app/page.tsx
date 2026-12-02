@@ -194,9 +194,15 @@ export default function Home() {
         </div>
         <div className="certs">
           {profile.certifications.map((c) => (
-            <span key={c} className="cert">
-              ✓ {c}
-            </span>
+            <div key={c.name} className="card card--glass cert">
+              <div className="cert__logo">
+                <img src={c.logo} alt={`${c.name} badge`} />
+              </div>
+              <div>
+                <h3>{c.name}</h3>
+                <p className="muted">{c.issuer}</p>
+              </div>
+            </div>
           ))}
         </div>
         <p className="muted languages">Languages: {profile.languages}</p>
