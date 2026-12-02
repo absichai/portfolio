@@ -141,14 +141,14 @@ export const profile = {
     { group: "Cloud & platform", items: ["Azure", "AWS", "GCP", "Kubernetes", "AKS", "Terraform", "GitOps", "CI/CD"] },
   ],
   certifications: [
-    "Azure Solutions Architect Expert",
-    "Azure AI Engineer",
-    "NVIDIA AI Infrastructure & Operations (NCA-AIIO)",
-    "Certified Kubernetes Administrator (CKA)",
-    "Certified Kubernetes Security Specialist (CKS)",
-    "AWS Solutions Architect Associate",
-    "Google Cloud Professional Cloud Architect",
-    "Databricks Data Engineer Associate",
+    { name: "Azure Solutions Architect Expert", issuer: "Microsoft", logo: "/logos/certs/azure-expert.svg" },
+    { name: "Azure AI Engineer", issuer: "Microsoft", logo: "/logos/certs/azure-associate.svg" },
+    { name: "NVIDIA AI Infrastructure & Operations (NCA-AIIO)", issuer: "NVIDIA", logo: "/logos/certs/nvidia.svg" },
+    { name: "Certified Kubernetes Administrator (CKA)", issuer: "CNCF", logo: "/logos/certs/cka.svg" },
+    { name: "Certified Kubernetes Security Specialist (CKS)", issuer: "CNCF", logo: "/logos/certs/cks.svg" },
+    { name: "AWS Solutions Architect Associate", issuer: "Amazon Web Services", logo: "/logos/certs/aws-saa.png" },
+    { name: "Google Cloud Professional Cloud Architect", issuer: "Google Cloud", logo: "/logos/certs/gcp-pca.png" },
+    { name: "Databricks Data Engineer Associate", issuer: "Databricks", logo: "/logos/certs/databricks-dea.png" },
   ],
   education: [
     {

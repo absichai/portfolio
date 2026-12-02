@@ -172,8 +172,12 @@ h1 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); line-height: 1.02; letter-spacing:
 .skills h3 { font-size: 0.85rem; color: var(--accent); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .08em; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill { font-size: 0.85rem; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
-.certs { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
-.cert { font-size: 0.85rem; padding: 7px 12px; border-radius: 10px; background: rgba(124,245,200,.07); border: 1px solid rgba(124,245,200,.2); }
+.certs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 22px 0; }
+.cert { display: flex; flex-direction: column; gap: 14px; border-color: rgba(124,245,200,.2); }
+.cert__logo { height: 136px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 12px; }
+.cert__logo img { width: 100%; height: 100%; object-fit: contain; }
+.cert h3 { font-size: 0.95rem; line-height: 1.35; }
+.cert p { font-size: 0.8rem; margin-top: 4px; }
 .languages { margin-top: 4px; }
 
 .contact { text-align: center; padding-bottom: 60px; }
@@ -192,6 +196,7 @@ h1 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); line-height: 1.02; letter-spacing:
   .nav__links a:not(.nav__cta) { display: none; }
   .fab { display: inline-flex; }
   .terminal { height: 520px; }
+  .certs { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
