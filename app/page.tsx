@@ -205,7 +205,6 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p className="muted languages">Languages: {profile.languages}</p>
       </section>
 
       <section className="section contact">
