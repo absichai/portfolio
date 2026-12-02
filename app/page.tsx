@@ -18,6 +18,7 @@ export default function Home() {
         </a>
         <div className="nav__links">
           <a href="#work">Work</a>
+          <a href="#education">Education</a>
           <a href="#projects">Projects</a>
           <a href="#skills">Skills</a>
           <a href="#ask" className="nav__cta">
@@ -39,7 +40,7 @@ export default function Home() {
                   "builds AI agents.",
                   "ships enterprise AI.",
                   "leads technical delivery.",
-                  "founded 3 companies.",
+                  "founded 4 companies.",
                 ]}
               />
             </span>
@@ -75,10 +76,11 @@ export default function Home() {
           <span className="mono accent">01</span> About
         </h2>
         <div className="about__grid">
-          {profile.about.map((p, i) => (
-            <p key={i} className="card card--glass">
-              {p}
-            </p>
+          {profile.about.map((a) => (
+            <div key={a.title} className="card card--glass">
+              <h3 className="mono">{a.title}</h3>
+              <p>{a.text}</p>
+            </div>
           ))}
         </div>
       </section>
@@ -100,20 +102,43 @@ export default function Home() {
                     {e.period} · {e.place}
                   </span>
                 </div>
-                <ul>
-                  {e.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
+                {e.points.length > 0 && (
+                  <ul>
+                    {e.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </li>
           ))}
         </ol>
       </section>
 
+      <section className="section" id="education">
+        <h2 className="section__title">
+          <span className="mono accent">03</span> Education
+        </h2>
+        <div className="schools">
+          {profile.education.map((e) => (
+            <div key={e.school} className="card card--glass school">
+              <div className="school__logo">
+                {e.logo ? <img src={e.logo} alt={`${e.school} logo`} /> : <span className="mono">{e.mark}</span>}
+              </div>
+              <div>
+                <span className="mono accent school__year">{e.year}</span>
+                <h3>{e.degree}</h3>
+                <p className="school__name">{e.school}</p>
+                <p className="muted">{e.detail}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="section" id="projects">
         <h2 className="section__title">
-          <span className="mono accent">03</span> Built with AI
+          <span className="mono accent">04</span> Built with AI
         </h2>
         <div className="projects">
           {profile.projects.map((p) => {
@@ -129,7 +154,11 @@ export default function Home() {
                     </span>
                   ))}
                 </div>
-                {p.link && <span className="project__link mono">view on GitHub ↗</span>}
+                {p.link && (
+                  <span className="project__link mono">
+                    {p.link.includes("github.com") ? "view on GitHub" : "visit site"} ↗
+                  </span>
+                )}
               </>
             );
             return p.link ? (
@@ -147,7 +176,7 @@ export default function Home() {
 
       <section className="section" id="skills">
         <h2 className="section__title">
-          <span className="mono accent">04</span> Skills &amp; certifications
+          <span className="mono accent">05</span> Skills &amp; certifications
         </h2>
         <div className="skills">
           {profile.skills.map((g) => (
@@ -170,12 +199,7 @@ export default function Home() {
             </span>
           ))}
         </div>
-        <div className="edu card card--glass">
-          {profile.education.map((e) => (
-            <p key={e}>{e}</p>
-          ))}
-          <p className="muted">Languages: {profile.languages}</p>
-        </div>
+        <p className="muted languages">Languages: {profile.languages}</p>
       </section>
 
       <section className="section contact">
@@ -192,7 +216,7 @@ export default function Home() {
             GitHub
           </a>
         </div>
-        <p className="mono muted footer">© {new Date().getFullYear()} Abdeldjalil Sichaib · built with Next.js and AI</p>
+        <p className="mono muted footer">© {new Date().getFullYear()} Abdeldjalil Sichaib · built with AI</p>
       </section>
 
       <a href="#ask" className="fab" aria-label="Ask my AI">

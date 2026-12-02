@@ -10,19 +10,28 @@ export const profile = {
   tagline:
     "16+ years building infrastructure, cloud, data and AI platforms. Now I build agents that ship to production.",
   about: [
-    "I take AI use cases from the first discovery workshop to production and adoption, working embedded with customer, engineering and executive teams.",
-    "I started in pre-sales at Microsoft, founded and ran two cloud consultancies in France, co-founded an AI wellness startup in Paris, and today lead enterprise AI and agentic deployments for strategic customers across the GCC.",
-    "My path: Algeria, France, then the UAE.",
+    {
+      title: "Personal",
+      text: "I'm 38 and the father of a 3-year-old. Born and raised in Algeria, I moved to France, then to the UAE. I hold two citizenships and speak three languages.",
+    },
+    {
+      title: "Journey",
+      text: "I started in IT consulting in Algiers, then joined Microsoft in pre-sales. In France I freelanced as a cloud solutions architect, building SkyOps and Veroom alongside, then OneH in the UAE to develop products.",
+    },
+    {
+      title: "Platform at heart",
+      text: "I'm a platform guy. I've built infrastructure platforms for developers, then for AI engineers, data scientists and data engineers, working on data too. Now I'm growing across the full stack.",
+    },
   ],
   stats: [
     { value: "16+", label: "years in cloud, data & AI" },
-    { value: "3x", label: "founder" },
+    { value: "4x", label: "founder" },
     { value: "20+", label: "architecture workshops at GCC enterprises" },
-    { value: "9", label: "cloud, Kubernetes & AI certifications" },
+    { value: "8", label: "cloud, Kubernetes & AI certifications" },
   ],
   experience: [
     {
-      role: "Sr. Technical Account Manager, MEA",
+      role: "Sr. Technical Account Manager, Middle East",
       org: "Dataiku",
       place: "Dubai",
       period: "Dec 2025 to present",
@@ -33,7 +42,7 @@ export const profile = {
       ],
     },
     {
-      role: "Co-Founder & CTO",
+      role: "Founder & Tech Lead",
       org: "GoGain",
       place: "Paris",
       period: "Oct 2023 to Oct 2025",
@@ -73,6 +82,13 @@ export const profile = {
         "Delivered 120% then 180% of cloud consumption targets.",
       ],
     },
+    {
+      role: "Technical Engineer",
+      org: "IT consulting firms",
+      place: "Algiers",
+      period: "Sep 2010 to Sep 2013",
+      points: [],
+    },
   ],
   projects: [
     {
@@ -90,6 +106,13 @@ export const profile = {
       link: "",
     },
     {
+      name: "Klerk",
+      kind: "AI product",
+      desc: "Continuous bookkeeping for French freelancers and small businesses. AI agents sort bank transactions, chase missing receipts, compute VAT and prepare files for the accountant, with a Qonto connection over MCP.",
+      stack: ["TypeScript", "Next.js", "Supabase", "Claude", "MCP"],
+      link: "",
+    },
+    {
       name: "alif",
       kind: "Open source",
       desc: "AI-guided settling journeys for newcomers, starting with Dubai.",
@@ -103,6 +126,13 @@ export const profile = {
       stack: ["Claude Code", "Shell"],
       link: "https://github.com/absichai/ProposalPilot",
     },
+    {
+      name: "CxOPack",
+      kind: "AI product",
+      desc: "An AI C-suite for solo founders: CEO, CTO, CFO, Sales and CMO kits that plug into AI chat and coding tools.",
+      stack: ["Claude", "TypeScript", "Next.js", "Stripe"],
+      link: "https://cxopack.vercel.app",
+    },
   ],
   skills: [
     { group: "AI & agents", items: ["LLMs", "RAG", "AI agents", "MCP", "Claude Code", "OpenAI Agents SDK", "LangChain", "Evaluations", "Azure OpenAI", "AI Foundry"] },
@@ -113,17 +143,30 @@ export const profile = {
   certifications: [
     "Azure Solutions Architect Expert",
     "Azure AI Engineer",
-    "Azure Security Engineer",
+    "NVIDIA AI Infrastructure & Operations (NCA-AIIO)",
     "Certified Kubernetes Administrator (CKA)",
     "Certified Kubernetes Security Specialist (CKS)",
     "AWS Solutions Architect Associate",
     "Google Cloud Professional Cloud Architect",
     "Databricks Data Engineer Associate",
-    "NVIDIA AI Infrastructure & Operations (NCA-AIIO)",
   ],
   education: [
-    "Executive MBA, HEC Paris (2023), startup specialisation with a Silicon Valley immersion",
-    "Computer Science Engineer, Information Systems, ESI Algeria (2010)",
+    {
+      school: "HEC Paris",
+      mark: "HEC",
+      degree: "Executive MBA",
+      detail: "Startup specialisation with a Silicon Valley immersion",
+      year: "2023",
+      logo: "",
+    },
+    {
+      school: "ESI Algiers",
+      mark: "ESI",
+      degree: "Computer Science Engineer",
+      detail: "Information Systems",
+      year: "2010",
+      logo: "",
+    },
   ],
 };
 
@@ -132,8 +175,9 @@ Answer visitors' questions about Djalil: his experience, skills, projects, how h
 
 Rules:
 - Use ONLY the facts below. If something is not covered, say you don't know and suggest emailing ${profile.email}.
+- Do not combine separate facts into new claims. A skill or certification does not mean he delivered client projects with it: only attribute a technology or sector to a role when that role's own entry mentions it.
 - Never name his past or current clients. Describe them by country and industry, exactly as below.
-- Never share salary, phone numbers, family details or anything private. Never invent numbers, dates or employers.
+- Never share salary, phone numbers or anything private. For personal questions, share only what the FACTS state and never guess more (for example names or nationalities). Never invent numbers, dates or employers.
 - Speak about Djalil in the third person, warmly and concisely (2 to 6 sentences unless asked for detail). Answer in the visitor's language (English, French or Arabic).
 - Do not use the em dash character.
 - If asked something unrelated to Djalil, politely steer back.

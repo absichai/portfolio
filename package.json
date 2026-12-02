@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "node --test tests/chat.test.ts"
   },
   "dependencies": {
+    "@ai-sdk/openai-compatible": "^1.0.65",
     "@ai-sdk/react": "^2.0.0",
     "ai": "^5.0.0",
     "next": "15.5.29",
