@@ -153,19 +153,17 @@ export const profile = {
   education: [
     {
       school: "HEC Paris",
-      mark: "HEC",
       degree: "Executive MBA",
       detail: "Startup specialisation with a Silicon Valley immersion",
       year: "2023",
-      logo: "",
+      logo: "/logos/hec-paris.png",
     },
     {
       school: "ESI Algiers",
-      mark: "ESI",
       degree: "Computer Science Engineer",
       detail: "Information Systems",
       year: "2010",
-      logo: "",
+      logo: "/logos/esi-algiers.png",
     },
   ],
 };

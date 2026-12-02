@@ -123,7 +123,7 @@ export default function Home() {
           {profile.education.map((e) => (
             <div key={e.school} className="card card--glass school">
               <div className="school__logo">
-                {e.logo ? <img src={e.logo} alt={`${e.school} logo`} /> : <span className="mono">{e.mark}</span>}
+                <img src={e.logo} alt={`${e.school} logo`} />
               </div>
               <div>
                 <span className="mono accent school__year">{e.year}</span>
