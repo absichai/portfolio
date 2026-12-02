@@ -2,19 +2,16 @@
 
 import { useChat } from "@ai-sdk/react";
 import { useEffect, useRef, useState } from "react";
-
-const SUGGESTIONS = [
-  "What does Djalil build with AI agents?",
-  "Is he a fit for a Forward Deployed Engineer role?",
-  "Tell me about Hugo, the AI coach",
-  "Which clouds and certifications does he have?",
-];
+import { nextSuggestions, splitBold } from "@/lib/chat-ui";
 
 export default function Chat({ compact = false }: { compact?: boolean }) {
   const { messages, sendMessage, status, error } = useChat();
   const [input, setInput] = useState("");
   const bodyRef = useRef<HTMLDivElement>(null);
   const busy = status === "submitted" || status === "streaming";
+  const asked = messages
+    .filter((m) => m.role === "user")
+    .map((m) => m.parts.map((p) => (p.type === "text" ? p.text : "")).join(""));
 
   useEffect(() => {
     const el = bodyRef.current;
@@ -27,6 +24,16 @@ export default function Chat({ compact = false }: { compact?: boolean }) {
     sendMessage({ text: t.slice(0, 800) });
     setInput("");
   };
+
+  const chips = (
+    <div className="chips">
+      {nextSuggestions(asked).map((s) => (
+        <button key={s} type="button" className="chip" onClick={() => send(s)}>
+          {s}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <div className={`terminal ${compact ? "terminal--compact" : ""}`}>
@@ -46,13 +53,7 @@ export default function Chat({ compact = false }: { compact?: boolean }) {
               Hi, I&apos;m Djalil&apos;s AI. Ask me about his experience, the agents he builds, or whether he fits
               your role.
             </p>
-            <div className="chips">
-              {SUGGESTIONS.map((s) => (
-                <button key={s} className="chip" onClick={() => send(s)}>
-                  {s}
-                </button>
-              ))}
-            </div>
+            {chips}
           </div>
         )}
 
@@ -60,7 +61,13 @@ export default function Chat({ compact = false }: { compact?: boolean }) {
           <div key={m.id} className={`msg msg--${m.role}`}>
             <span className="msg__who mono">{m.role === "user" ? "you" : "djalil-ai"}</span>
             <div className="msg__text">
-              {m.parts.map((p, i) => (p.type === "text" ? <span key={i}>{p.text}</span> : null))}
+              {m.parts.map((p, i) =>
+                p.type === "text" ? (
+                  <span key={i}>
+                    {splitBold(p.text).map((part, j) => (j % 2 ? <strong key={j}>{part}</strong> : part))}
+                  </span>
+                ) : null,
+              )}
             </div>
           </div>
         ))}
@@ -75,6 +82,7 @@ export default function Chat({ compact = false }: { compact?: boolean }) {
           </div>
         )}
         {error && <p className="msg__error mono">Connection hiccup. Try again in a moment.</p>}
+        {messages.length > 0 && !busy && chips}
       </div>
 
       <form

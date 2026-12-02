@@ -17,6 +17,7 @@ export default function Home() {
           djalil<span className="accent">.ai</span>
         </a>
         <div className="nav__links">
+          <a href="#clients">Clients</a>
           <a href="#work">Work</a>
           <a href="#education">Education</a>
           <a href="#projects">Projects</a>
@@ -85,9 +86,34 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section" id="clients">
+        <h2 className="section__title">
+          <span className="mono accent">02</span> Client work
+        </h2>
+        <div className="clients">
+          {profile.clients.map((c) => (
+            <article key={c.industry} className="card card--glass client">
+              <span className="tag mono">
+                {c.location} · {c.size}
+              </span>
+              <h3>{c.industry}</h3>
+              <p className="client__outcome">{c.outcome}</p>
+              <p className="muted">{c.work}</p>
+              <div className="stack">
+                {c.stack.map((s) => (
+                  <span key={s} className="mono">
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="section" id="work">
         <h2 className="section__title">
-          <span className="mono accent">02</span> Experience
+          <span className="mono accent">03</span> Experience
         </h2>
         <ol className="timeline">
           {profile.experience.map((e) => (
@@ -117,7 +143,7 @@ export default function Home() {
 
       <section className="section" id="education">
         <h2 className="section__title">
-          <span className="mono accent">03</span> Education
+          <span className="mono accent">04</span> Education
         </h2>
         <div className="schools">
           {profile.education.map((e) => (
@@ -138,7 +164,7 @@ export default function Home() {
 
       <section className="section" id="projects">
         <h2 className="section__title">
-          <span className="mono accent">04</span> Built with AI
+          <span className="mono accent">05</span> Built with AI
         </h2>
         <div className="projects">
           {profile.projects.map((p) => {
@@ -176,7 +202,7 @@ export default function Home() {
 
       <section className="section" id="skills">
         <h2 className="section__title">
-          <span className="mono accent">05</span> Skills &amp; certifications
+          <span className="mono accent">06</span> Skills &amp; certifications
         </h2>
         <div className="skills">
           {profile.skills.map((g) => (

@@ -11,6 +11,13 @@ export function getCandidates(env: NodeJS.ProcessEnv = process.env): Candidate[]
       model: env.GROQ_MODEL || "openai/gpt-oss-120b",
     },
     {
+      // Groq counts limits per model, so a second model on the same key absorbs bursts.
+      name: "groq",
+      baseURL: "https://api.groq.com/openai/v1",
+      apiKey: env.GROQ_API_KEY,
+      model: env.GROQ_FALLBACK_MODEL || "openai/gpt-oss-20b",
+    },
+    {
       name: "openrouter",
       baseURL: "https://openrouter.ai/api/v1",
       apiKey: env.OPENROUTER_API_KEY,
@@ -19,6 +26,6 @@ export function getCandidates(env: NodeJS.ProcessEnv = process.env): Candidate[]
   ];
 
   return providers.flatMap(({ name, baseURL, apiKey, model }) =>
-    apiKey ? [{ name, model: createOpenAICompatible({ name, baseURL, apiKey })(model) }] : [],
+    apiKey ? [{ name: `${name} ${model}`, model: createOpenAICompatible({ name, baseURL, apiKey })(model) }] : [],
   );
 }
