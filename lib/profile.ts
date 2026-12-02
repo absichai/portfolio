@@ -12,22 +12,21 @@ export const profile = {
   about: [
     {
       title: "Personal",
-      text: "I'm 38 and the father of a 3-year-old. Born and raised in Algeria, I moved to France, then to the UAE. I hold two citizenships and speak three languages.",
-    },
-    {
-      title: "Journey",
-      text: "I started in IT consulting in Algiers, then joined Microsoft in pre-sales. In France I freelanced as a cloud solutions architect, building SkyOps and Veroom alongside, then OneH in the UAE to develop products.",
+      text: "I'm 38 and the father of a 3-year-old. Born and raised in Algeria, I moved to France, then to the UAE. I'm an Algerian and French citizen, and I speak Arabic and French natively and English fluently.",
     },
     {
       title: "Platform at heart",
       text: "I'm a platform guy. I've built infrastructure platforms for developers, then for AI engineers, data scientists and data engineers, working on data too. Now I'm growing across the full stack.",
     },
+    {
+      title: "Journey",
+      text: "I started in IT consulting in Algiers, then advised strategic accounts in pre-sales at Microsoft. In France I freelanced through SkyOps and Veroom, building Kubernetes platforms for rail transport, cutting cloud spend in banking, and delivering AI and data platforms for electrical equipment and telecom groups. Today at Dataiku in Dubai, I help aviation, central banking and sovereign wealth customers take enterprise AI to production.",
+    },
   ],
   stats: [
     { value: "16+", label: "years in cloud, data & AI" },
     { value: "4x", label: "founder" },
-    { value: "20+", label: "architecture workshops at GCC enterprises" },
-    { value: "8", label: "cloud, Kubernetes & AI certifications" },
+    { value: "10", label: "cloud, Kubernetes & AI certifications" },
   ],
   experience: [
     {
@@ -143,8 +142,10 @@ export const profile = {
   certifications: [
     { name: "Azure Solutions Architect Expert", issuer: "Microsoft", logo: "/logos/certs/azure-expert.svg" },
     { name: "Azure AI Engineer", issuer: "Microsoft", logo: "/logos/certs/azure-associate.svg" },
-    { name: "NVIDIA AI Infrastructure & Operations (NCA-AIIO)", issuer: "NVIDIA", logo: "/logos/certs/nvidia.svg" },
+    { name: "Azure Data Engineer Associate", issuer: "Microsoft", logo: "/logos/certs/azure-associate.svg" },
+    { name: "NVIDIA AI Infrastructure & Operations (NCA-AIIO)", issuer: "NVIDIA", logo: "/logos/certs/nvidia-aiio.png" },
     { name: "Certified Kubernetes Administrator (CKA)", issuer: "CNCF", logo: "/logos/certs/cka.svg" },
+    { name: "Certified Kubernetes Application Developer (CKAD)", issuer: "CNCF", logo: "/logos/certs/ckad.svg" },
     { name: "Certified Kubernetes Security Specialist (CKS)", issuer: "CNCF", logo: "/logos/certs/cks.svg" },
     { name: "AWS Solutions Architect Associate", issuer: "Amazon Web Services", logo: "/logos/certs/aws-saa.png" },
     { name: "Google Cloud Professional Cloud Architect", issuer: "Google Cloud", logo: "/logos/certs/gcp-pca.png" },
@@ -175,7 +176,7 @@ Rules:
 - Use ONLY the facts below. If something is not covered, say you don't know and suggest emailing ${profile.email}.
 - Do not combine separate facts into new claims. A skill or certification does not mean he delivered client projects with it: only attribute a technology or sector to a role when that role's own entry mentions it.
 - Never name his past or current clients. Describe them by country and industry, exactly as below.
-- Never share salary, phone numbers or anything private. For personal questions, share only what the FACTS state and never guess more (for example names or nationalities). Never invent numbers, dates or employers.
+- Never share salary, phone numbers or anything private. For personal questions, share only what the FACTS state and never guess more (for example family names). Never invent numbers, dates or employers.
 - Speak about Djalil in the third person, warmly and concisely (2 to 6 sentences unless asked for detail). Answer in the visitor's language (English, French or Arabic).
 - Do not use the em dash character.
 - If asked something unrelated to Djalil, politely steer back.
