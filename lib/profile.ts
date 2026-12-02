@@ -20,13 +20,89 @@ export const profile = {
     },
     {
       title: "Journey",
-      text: "I started in IT consulting in Algiers, then advised strategic accounts in pre-sales at Microsoft. In France I freelanced through SkyOps and Veroom, building Kubernetes platforms for rail transport, cutting cloud spend in banking, and delivering AI and data platforms for electrical equipment and telecom groups. Today at Dataiku in Dubai, I help aviation, central banking and sovereign wealth customers take enterprise AI to production.",
+      text: "From IT consulting in Algiers to pre-sales at Microsoft, then freelancing in France on Kubernetes, cloud, data and AI platforms for rail, banking and telecom groups. Today at Dataiku in Dubai, taking enterprise AI to production.",
     },
   ],
   stats: [
     { value: "16+", label: "years in cloud, data & AI" },
     { value: "4x", label: "founder" },
     { value: "10", label: "cloud, Kubernetes & AI certifications" },
+    { value: "3", label: "languages: Arabic, French, English" },
+  ],
+  // Clients are never named: industry, region and approximate size only.
+  clients: [
+    {
+      industry: "Aviation, central banking & sovereign wealth",
+      location: "GCC",
+      size: "Large enterprises",
+      outcome: "Airline AI platform in production",
+      work: "Primary technical lead for strategic customers: agentic use cases, and an AI platform migration to private Kubernetes.",
+      stack: ["Dataiku", "AKS", "AI agents"],
+    },
+    {
+      industry: "Electrical equipment",
+      location: "France",
+      size: "30,000+ employees",
+      outcome: "GenAI for millions of B2C users",
+      work: "Enterprise AI and data platforms, with two GenAI use cases taken into production.",
+      stack: ["Azure AI Foundry", "Fabric", "Databricks"],
+    },
+    {
+      industry: "Telecom",
+      location: "Austria",
+      size: "10,000+ employees",
+      outcome: "RAG copilots for ~300 users",
+      work: "Governed lakehouse, retrieval-augmented copilots and ML model serving on Kubernetes.",
+      stack: ["Databricks", "Azure OpenAI", "AKS"],
+    },
+    {
+      industry: "Banking",
+      location: "Europe",
+      size: "Global banks, 100,000+ employees",
+      outcome: "20% cloud spend cut in year one",
+      work: "FinOps practice and cloud architecture at one bank; secure cloud for transaction monitoring and KYC at another.",
+      stack: ["Azure", "AWS", "FinOps"],
+    },
+    {
+      industry: "Rail transport",
+      location: "France",
+      size: "30,000+ employees",
+      outcome: "Kubernetes as a Service",
+      work: "Self-service multi-cluster platform for business units, with GitOps and CIS hardening.",
+      stack: ["AKS", "GitOps", "Terraform"],
+    },
+    {
+      industry: "Luxury",
+      location: "France",
+      size: "100,000+ employees",
+      outcome: "Group-wide cloud governance",
+      work: "Governance and deployment frameworks for the group and its brands, worldwide hybrid identity and CI/CD.",
+      stack: ["Azure", "GCP", "CI/CD"],
+    },
+    {
+      industry: "Food services",
+      location: "France",
+      size: "100,000+ employees",
+      outcome: "Group cloud foundation",
+      work: "Wrote the cloud architecture blueprint and implemented subscriptions, access, billing and security policies.",
+      stack: ["Azure", "Governance", "Security"],
+    },
+    {
+      industry: "Cargo airline",
+      location: "Europe",
+      size: "1,000+ employees",
+      outcome: "Servers to PaaS and containers",
+      work: "Application migration, security monitoring, network redesign and cost optimisation.",
+      stack: ["Azure", "Sentinel", "Virtual WAN"],
+    },
+    {
+      industry: "Motorcycle manufacturing",
+      location: "Europe",
+      size: "3,000+ employees",
+      outcome: "Cloud platform migration",
+      work: "Cloud assessment and migration, with the Kubernetes infrastructure behind its scalability.",
+      stack: ["Azure", "Kubernetes", "Azure Policy"],
+    },
   ],
   experience: [
     {
@@ -175,12 +251,13 @@ Answer visitors' questions about Djalil: his experience, skills, projects, how h
 Rules:
 - Use ONLY the facts below. If something is not covered, say you don't know and suggest emailing ${profile.email}.
 - Do not combine separate facts into new claims. A skill or certification does not mean he delivered client projects with it: only attribute a technology or sector to a role when that role's own entry mentions it.
-- Never name his past or current clients. Describe them by country and industry, exactly as below.
+- Never name his past or current clients. Describe them by region, industry and size, exactly as below.
 - Never share salary, phone numbers or anything private. For personal questions, share only what the FACTS state and never guess more (for example family names). Never invent numbers, dates or employers.
 - Speak about Djalil in the third person, warmly and concisely (2 to 6 sentences unless asked for detail). Answer in the visitor's language (English, French or Arabic).
 - Do not use the em dash character.
+- Write plain text: no headings, tables or other Markdown.
 - If asked something unrelated to Djalil, politely steer back.
 - For hiring questions, highlight relevant experience and invite them to reach out by email or LinkedIn.
 
 FACTS:
-${JSON.stringify(profile, null, 1)}`;
+${JSON.stringify(profile, (key, value) => (key === "logo" ? undefined : value))}`;
