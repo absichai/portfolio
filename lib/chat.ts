@@ -1,4 +1,4 @@
-import { createUIMessageStream, streamText, type LanguageModel, type ModelMessage } from "ai";
+import { createUIMessageStream, streamText, type LanguageModel, type ModelMessage, type TextStreamPart, type ToolSet } from "ai";
 
 export const MAX_BODY_CHARS = 100_000;
 const MAX_MESSAGES = 8;
@@ -52,6 +52,60 @@ export function createRateLimiter(limit: number, windowMs: number) {
   };
 }
 
+const EM_DASH = "\u2014";
+
+/**
+ * Replaces em dashes with commas in streamed text. The model ignores the prompt rule, and a
+ * dash can arrive in a different chunk from its surrounding spaces, so trailing spaces are
+ * held back until the next chunk shows what follows.
+ */
+export function createEmDashFilter() {
+  let held = "";
+  let afterDash = false;
+  return {
+    push(text: string): string {
+      let t = held + text;
+      held = "";
+      if (afterDash && t) {
+        // Exactly one space after the comma, whatever the next chunk starts with.
+        t = t.replace(/^\s*/, " ");
+        afterDash = false;
+      }
+      if (new RegExp(`${EM_DASH}\\s*$`).test(t)) afterDash = true;
+      t = t.replace(new RegExp(`,?\\s*${EM_DASH}\\s*`, "g"), ", ");
+      const trailing = t.match(/\s+$/)?.[0] ?? "";
+      held = trailing;
+      return t.slice(0, t.length - trailing.length);
+    },
+    flush(): string {
+      const rest = held;
+      held = "";
+      return rest;
+    },
+  };
+}
+
+function removeEmDashes<TOOLS extends ToolSet>() {
+  return () => {
+    const filters = new Map<string, ReturnType<typeof createEmDashFilter>>();
+    const filterFor = (id: string) => filters.get(id) ?? filters.set(id, createEmDashFilter()).get(id)!;
+    return new TransformStream<TextStreamPart<TOOLS>, TextStreamPart<TOOLS>>({
+      transform(part, controller) {
+        if (part.type === "text-delta") {
+          const text = filterFor(part.id).push(part.text);
+          if (text) controller.enqueue({ ...part, text });
+        } else if (part.type === "text-end") {
+          const rest = filterFor(part.id).flush();
+          if (rest) controller.enqueue({ type: "text-delta", id: part.id, text: rest });
+          controller.enqueue(part);
+        } else {
+          controller.enqueue(part);
+        }
+      },
+    });
+  };
+}
+
 export type Candidate = { name: string; model: LanguageModel };
 
 /** Tries each model in order until one produces text. */
@@ -70,6 +124,7 @@ export function streamWithFallback(candidates: Candidate[], system: string, mess
           maxRetries: 0,
           abortSignal: AbortSignal.timeout(13_000),
           providerOptions: { groq: { reasoningEffort: "low" } },
+          experimental_transform: removeEmDashes(),
           onError: ({ error }) => report(error),
         });
 

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { simulateReadableStream } from "ai";
 import { MockLanguageModelV2 } from "ai/test";
-import { createRateLimiter, sanitizeMessages, streamWithFallback } from "../lib/chat.ts";
+import { createEmDashFilter, createRateLimiter, sanitizeMessages, streamWithFallback } from "../lib/chat.ts";
 
 const msg = (role: string, text: string) => ({ role, parts: [{ type: "text", text }] });
 
@@ -73,4 +73,42 @@ test("falls back to the next provider and leaks no error", async () => {
 test("returns a generic error when every provider fails", async () => {
   const chunks = await run([failing, failing]);
   assert.deepEqual(chunks, [{ type: "error", errorText: "The assistant is unavailable right now." }]);
+});
+
+const dashed = (deltas: string[]) =>
+  new MockLanguageModelV2({
+    doStream: async () => ({
+      stream: simulateReadableStream({
+        chunks: [
+          { type: "text-start" as const, id: "1" },
+          ...deltas.map((delta) => ({ type: "text-delta" as const, id: "1", delta })),
+          { type: "text-end" as const, id: "1" },
+          { type: "finish" as const, finishReason: "stop" as const, usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 } },
+        ],
+      }),
+    }),
+  });
+
+const textOf = (chunks: { type: string; delta?: string }[]) =>
+  chunks.filter((c) => c.type === "text-delta").map((c) => c.delta).join("");
+
+test("replaces em dashes with commas, even when split across chunks", async () => {
+  const dash = String.fromCharCode(0x2014);
+  for (const deltas of [
+    [`He builds agents ${dash} and ships them.`],
+    ["He builds agents ", dash, " and ships them."],
+    ["He builds agents", ` ${dash}`, " and ships them."],
+    ["He builds agents ", `${dash} `, "and ships them."],
+  ]) {
+    const text = textOf(await run([dashed(deltas)]));
+    assert.equal(text, "He builds agents, and ships them.", JSON.stringify(deltas));
+  }
+  assert.equal(textOf(await run([dashed([`one${dash}two`, ` three${dash}`])])), "one, two three, ");
+});
+
+test("leaves text without em dashes untouched, including trailing spaces", () => {
+  const f = createEmDashFilter();
+  assert.equal(f.push("Hello "), "Hello");
+  assert.equal(f.push("world. "), " world.");
+  assert.equal(f.flush(), " ");
 });
