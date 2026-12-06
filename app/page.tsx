@@ -13,8 +13,8 @@ export default function Home() {
       </div>
 
       <nav className="nav">
-        <a href="#top" className="logo mono">
-          djalil<span className="accent">.ai</span>
+        <a href="#top" className="logo" aria-label="Abdeldjalil Sichaib, back to top">
+          <img src="/icon.svg" alt="" width={40} height={40} />
         </a>
         <div className="nav__links">
           <a href="#clients">Clients</a>

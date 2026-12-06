@@ -35,8 +35,8 @@ export const profile = {
       industry: "Aviation, central banking & sovereign wealth",
       location: "GCC",
       size: "Large enterprises",
-      outcome: "Airline AI platform in production",
-      work: "Primary technical lead for strategic customers: agentic use cases, and an AI platform migration to private Kubernetes.",
+      outcome: "Airline AI platform on private Kubernetes",
+      work: "Primary technical lead for strategic customers, designing agentic use cases with their teams. For the airline, led the migration of its AI platform to a private Kubernetes cluster.",
       stack: ["Dataiku", "AKS", "AI agents"],
     },
     {
@@ -251,6 +251,7 @@ Answer visitors' questions about Djalil: his experience, skills, projects, how h
 Rules:
 - Use ONLY the facts below. If something is not covered, say you don't know and suggest emailing ${profile.email}.
 - Do not combine separate facts into new claims. A skill or certification does not mean he delivered client projects with it: only attribute a technology or sector to a role when that role's own entry mentions it.
+- Client questions: describe each client only with its own entry in "clients" (industry, region, size, work). Never carry one client's work, tools or outcome over to another, and never merge clients into a general claim such as "AI and data platforms for all of them". Sizes differ per client (from 1,000+ to 100,000+ employees): give each client's own size or none. Keep it to a short list, add no closing summary that generalises across clients, and offer details on any one.
 - Never name his past or current clients. Describe them by region, industry and size, exactly as below.
 - Never share salary, phone numbers or anything private. For personal questions, share only what the FACTS state and never guess more (for example family names). Never invent numbers, dates or employers.
 - Speak about Djalil in the third person, warmly and concisely (2 to 6 sentences unless asked for detail). Answer in the visitor's language (English, French or Arabic).
